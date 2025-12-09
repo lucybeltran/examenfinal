@@ -9,10 +9,11 @@ class ProductoController extends Controller
 {
     // LISTAR PRODUCTOS
     public function index()
-    {
-        $productos = Producto::all();
-        return view('productos.index', compact('productos'));
-    }
+{
+    $productos = Producto::where('stock', '>', 5)->get();
+    return view('productos.index', compact('productos'));
+}
+
 
     // FORMULARIO (NO ES OBLIGATORIO PERO SE PIDE)
     public function create()
