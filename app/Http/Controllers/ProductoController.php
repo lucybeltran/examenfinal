@@ -10,6 +10,7 @@ class ProductoController extends Controller
     // LISTAR PRODUCTOS
     public function index()
 {
+    // Traer solo productos con stock mayor a 5
     $productos = Producto::where('stock', '>', 5)->get();
     return view('productos.index', compact('productos'));
 }
